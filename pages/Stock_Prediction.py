@@ -15,13 +15,14 @@ st.title("Stock Prediction")
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    ticker = st.text_input('Stock Ticker', 'AAPL')
+    ticker = st.selectbox("Choose a stock" , ('AAPL','TSLA','NFLX','MGM','MSFT','AMZN','NVDA','GOOGL'))
+
 
 rmse = 0
 
-st.subheader('Predicting Next 30 days Close Price for: '+ticker)
+st.subheader('Predicting Next 7 days Close Price for: '+ticker)
 
-close_price = get_data(ticker)
+close_price = get_data(ticker).tail(500)
 rolling_price = get_rolling_mean(close_price)
 
 differencing_order = get_differencing_order(rolling_price)
@@ -34,14 +35,14 @@ forecast = get_forecast(scaled_data, differencing_order)
 
 
 forecast['Close'] = inverse_scaling( scaler, forecast['Close'])
-st.write('##### Forecast Data (Next 30 days)')
+st.write('##### Forecast Data (Next 7 days)')
 fig_tail = plotly_table(forecast.sort_index(ascending = True).round(3))
 fig_tail.update_layout(height = 220)
-st.plotly_chart(fig_tail, use_container_width=True)
+st.plotly_chart(fig_tail, width='stretch')
 
 
 forecast = pd.concat([rolling_price, forecast])
 
 
-st.plotly_chart(Moving_average_forecast(forecast.iloc[150:]), use_container_width=True)
+st.plotly_chart(Moving_average_forecast(forecast),  width='stretch')
 

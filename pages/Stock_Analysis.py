@@ -13,7 +13,7 @@ st.set_page_config(
         layout="wide",
     )
 
-st.title("Stock Anaysis")
+st.title("Stock Analcysis")
 
 
 col1, col2, col3 = st.columns(3)
@@ -21,7 +21,7 @@ col1, col2, col3 = st.columns(3)
 today = datetime.date.today()
 
 with col1:
-    ticker = st.text_input('Stock Ticker', 'AAPL')
+    ticker = st.selectbox("Choose a stock" , ('AAPL','TSLA','NFLX','MGM','MSFT','AMZN','NVDA','GOOGL'))
 with col2:
     start_date = st.date_input("Start Date", datetime.date(today.year-1, today.month, today.day))
 with col3:

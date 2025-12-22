@@ -35,17 +35,17 @@ def get_differencing_order(close_price):
     return d
 
 def fit_model(data, differencing_order):
-    model = ARIMA(data, order=(30,differencing_order,30))
-    model_fit = model.fit()
+    model = ARIMA(data, order=(1,differencing_order,1))
+    model_fit = model.fit(method_kwargs={'optimizer': 'bfgs'})
 
-    forecast_steps = 30
+    forecast_steps = 7
     forecast = model_fit.get_forecast(steps=forecast_steps)
 
     predictions = forecast.predicted_mean
     return predictions
     
 def evaluate_model(original_price, differencing_order):
-    train_data, test_data = original_price[:-30], original_price[-30:]
+    train_data, test_data = original_price[:-7], original_price[-7:]
     predictions = fit_model(train_data,differencing_order)
     rmse = np.sqrt(mean_squared_error(test_data, predictions))
     return round(rmse,2)
@@ -58,7 +58,7 @@ def scaling(close_price):
 def get_forecast(original_price, differencing_order):
     predictions = fit_model(original_price, differencing_order)
     start_date = datetime.now().strftime('%Y-%m-%d')
-    end_date = (datetime.now() + timedelta(days = 29)).strftime('%Y-%m-%d')
+    end_date = (datetime.now() + timedelta(days = 6)).strftime('%Y-%m-%d')
     forecast_index = pd.date_range(start=start_date, end=end_date, freq='D')
     forecast_df = pd.DataFrame(predictions, index = forecast_index, columns = ['Close'])
     return forecast_df

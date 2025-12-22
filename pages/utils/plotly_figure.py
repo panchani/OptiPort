@@ -181,10 +181,10 @@ def MACD(dataframe, num_period):
 def Moving_average_forecast(forecast):
     fig = go.Figure()
     
-    fig.add_trace(go.Scatter(x=forecast.index[:-30], y=forecast['Close'].iloc[:-30],
+    fig.add_trace(go.Scatter(x=forecast.index[:-7], y=forecast['Close'].iloc[:-7],
                         mode='lines',
                         name='Close Price', line = dict( width=2,color = 'black')))
-    fig.add_trace(go.Scatter(x=forecast.index[-31:], y=forecast['Close'].iloc[-31:],
+    fig.add_trace(go.Scatter(x=forecast.index[-7:], y=forecast['Close'].iloc[-7:],
                         mode='lines', name='Future Close Price',line = dict( width=2,color = 'red')))
     
     fig.update_xaxes(rangeslider_visible=True)
