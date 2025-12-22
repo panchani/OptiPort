@@ -30,6 +30,7 @@ osqp
 packaging
 pandas
 pandas-ta
+pandas_datareader
 patsy
 Pillow
 plotly
